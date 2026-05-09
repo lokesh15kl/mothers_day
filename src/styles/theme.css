@@ -1,0 +1,189 @@
+@layer components {
+  .glass-panel {
+    @apply border border-white/10 bg-white/10 backdrop-blur-2xl shadow-glass;
+  }
+
+  .glass-nav {
+    @apply border-b border-white/10 bg-[#09060d]/70 backdrop-blur-2xl;
+  }
+
+  .premium-heading {
+    text-wrap: balance;
+    letter-spacing: -0.04em;
+  }
+
+  .text-soft {
+    color: rgba(255, 241, 246, 0.78);
+  }
+
+  .neon-ring {
+    position: relative;
+  }
+
+  .neon-ring::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(120deg, rgba(255, 128, 171, 0.95), rgba(255, 255, 255, 0.15), rgba(248, 113, 113, 0.9));
+    filter: blur(10px);
+    opacity: 0.55;
+    z-index: -1;
+    animation: glowPulse 8s ease-in-out infinite;
+  }
+
+  .soft-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  }
+
+  .scroll-fade {
+    mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  }
+
+  .noise-overlay {
+    background-image: radial-gradient(circle at 20% 20%, rgba(255, 102, 158, 0.12), transparent 22%), radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.08), transparent 16%), radial-gradient(circle at 50% 100%, rgba(255, 102, 158, 0.1), transparent 20%);
+  }
+
+  .petal {
+    filter: drop-shadow(0 0 14px rgba(255, 133, 179, 0.25));
+  }
+
+  /* Cinematic balloons + GIF overlay */
+  .balloon {
+    position: absolute;
+    bottom: -14vh;
+    display: grid;
+    place-items: center;
+    transform-origin: center bottom;
+    pointer-events: none;
+  }
+
+  .balloon .shape {
+    font-size: 34px;
+    filter: drop-shadow(0 10px 24px rgba(2, 6, 23, 0.45));
+  }
+
+  .balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -5.6rem;
+    width: 2px;
+    height: 4.6rem;
+    background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02));
+    border-radius: 2px;
+    opacity: 0.9;
+    transform-origin: top center;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) translateX(0) rotate(0); }
+    50% { transform: translateY(-38vh) translateX(12px) rotate(8deg); }
+    100% { transform: translateY(-78vh) translateX(-6px) rotate(-6deg); }
+  }
+
+  @keyframes sway {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+    100% { transform: translateX(0); }
+  }
+
+  .gif-overlay {
+    position: absolute;
+    right: 5%;
+    top: 7%;
+    width: 160px;
+    max-width: 22vw;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 24px 50px rgba(3, 6, 23, 0.6));
+    opacity: 0.96;
+    transform-origin: center;
+    animation: popIn 650ms cubic-bezier(.2,.9,.24,1);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(.78); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .queen-highlight {
+    background: linear-gradient(90deg, rgba(255,180,200,0.18), rgba(255,230,230,0.03));
+    padding: 0.08em 0.18em;
+    border-radius: 0.18em;
+    box-shadow: 0 6px 30px rgba(255,135,179,0.06) inset;
+  }
+
+  /* Click hearts */
+  #click-hearts-root {
+    pointer-events: none;
+  }
+
+  .click-heart {
+    position: fixed;
+    transform: translate(-50%, -50%) translateZ(0);
+    pointer-events: none;
+    user-select: none;
+    will-change: transform, opacity;
+    animation: heartRise 1.6s cubic-bezier(.2,.9,.22,1) forwards;
+    text-shadow: 0 6px 30px rgba(2,6,23,0.45);
+    z-index: 99999;
+  }
+
+  /* Photo frame styles */
+  .photo-frame {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    border: 6px solid rgba(255,255,255,0.04);
+    box-shadow: 0 18px 50px rgba(3,6,23,0.6), 0 4px 18px rgba(255,200,220,0.03) inset;
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
+  }
+
+  .photo-frame.round {
+    border-radius: 999px;
+  }
+
+  .photo-frame.square {
+    border-radius: 0.9rem;
+  }
+
+  .photo-frame:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 30px 70px rgba(3,6,23,0.72);
+  }
+
+  .queen-badge {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    background: linear-gradient(90deg, rgba(255,160,190,0.12), rgba(255,230,240,0.03));
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    box-shadow: 0 8px 30px rgba(255,110,160,0.06) inset;
+  }
+
+  .queen-badge .crown {
+    font-size: 1rem;
+    transform: translateY(-1px);
+  }
+
+  @keyframes heartRise {
+    0% { transform: translate(-50%, -50%) scale(0.9) translateY(0); opacity: 1; }
+    30% { transform: translate(-50%, -72%) scale(1.18) translateY(-6px); }
+    60% { transform: translate(-50%, -140%) scale(1.02) translateY(-36px); opacity: 0.92; }
+    100% { transform: translate(-50%, -240%) scale(1.18) translateY(-100px) rotate(-8deg); opacity: 0; }
+  }
+}
